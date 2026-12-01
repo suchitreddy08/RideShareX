@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}RideShareX - Move smarter{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow">YOUR CITY. YOUR RIDE.</span>
+        <h1>Get there with confidence.</h1>
+        <p>Request a ride in seconds or earn on your own schedule. Simple, safe, and always moving.</p>
+        <div class="hero-actions">
+            <a class="button button-primary button-large" href="{{ url_for('register') }}">Ride with us</a>
+            <a class="button button-outline button-large" href="{{ url_for('register') }}">Become a driver</a>
+        </div>
+    </div>
+    <div class="hero-card" aria-label="Ride booking preview">
+        <div class="map-grid">
+            <span class="route-dot route-start"></span>
+            <span class="route-line"></span>
+            <span class="route-dot route-end"></span>
+        </div>
+        <div class="location-stack">
+            <div><span class="location-icon pickup"></span><span>Current location</span></div>
+            <div><span class="location-icon destination"></span><span>Where are you going?</span></div>
+        </div>
+        <div class="ride-option">
+            <div class="car-icon">CAR</div>
+            <div><strong>RideShareX</strong><small>3 min away</small></div>
+            <strong>$18.40</strong>
+        </div>
+    </div>
+</section>
+<section class="features">
+    <article><span>01</span><h2>Fast pickup</h2><p>Nearby drivers mean less waiting and more moving.</p></article>
+    <article><span>02</span><h2>Clear fares</h2><p>See the estimated fare before you confirm a ride.</p></article>
+    <article><span>03</span><h2>Live status</h2><p>Track every step from request to arrival.</p></article>
+</section>
+{% endblock %}

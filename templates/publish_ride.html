@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publish Ride | RideShareX</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #07152e, #102b55, #173d70);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(120deg, #102b55, #1e4d83);
+            color: white;
+            padding: 35px 45px;
+        }
+
+        .header h1 {
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #d4e4fa;
+            font-size: 14px;
+        }
+
+        .header i {
+            margin-right: 10px;
+            color: #60c5ff;
+        }
+
+        .form-area {
+            padding: 40px 45px;
+        }
+
+        .section-title {
+            color: #142c4d;
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dce3ed;
+            border-radius: 10px;
+            font-size: 13px;
+            outline: none;
+            background: #f8fafc;
+            color: #26374d;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #2876c7;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(40,118,199,0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            border-radius: 11px;
+            padding: 16px;
+            margin-top: 12px;
+            background: linear-gradient(120deg, #1260ae, #258ce0);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(37,140,224,0.3);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #2469ae;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .flash-message {
+            padding: 12px 15px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            background: #fff1f0;
+            color: #b42318;
+        }
+
+        @media(max-width: 600px) {
+            .form-area {
+                padding: 28px 22px;
+            }
+
+            .header {
+                padding: 28px 22px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1><i class="fa-solid fa-car-side"></i> Publish Your Ride</h1>
+        <p>Share your journey, connect with passengers and earn together.</p>
+    </div>
+
+    <div class="form-area">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <h2 class="section-title">
+            <i class="fa-solid fa-route"></i> Journey Details
+        </h2>
+
+        <form action="{{ url_for('publish_ride') }}" method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Pickup Location</label>
+                    <input type="text" name="pickup"
+                           placeholder="e.g. Bengaluru" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Destination</label>
+                    <input type="text" name="destination"
+                           placeholder="e.g. Mysuru" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Departure Date & Time</label>
+                    <input type="datetime-local" name="departure_time"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Ride Fare (₹)</label>
+                    <input type="number" name="base_fare"
+                           placeholder="Enter fare per seat"
+                           min="1" step="0.01" required>
+                </div>
+
+                <div class="form-group full">
+                    <label>Select Your Vehicle</label>
+
+                    <select name="vehicle_id" required>
+                        <option value="">-- Choose Your Vehicle --</option>
+
+                        {% for vehicle in vehicles %}
+                            <option value="{{ vehicle.vehicle_id }}">
+                                {{ vehicle.vehicle_model }}
+                                ({{ vehicle.vehicle_number }})
+                                - {{ vehicle.seating_capacity }} seats
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <i class="fa-solid fa-paper-plane"></i>
+                Publish My Ride
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('dashboard') }}" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - RideShareX</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #07152e, #102b57, #142f68);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 15px;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        /* Animated background */
+        .circle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .circle1 {
+            width: 300px;
+            height: 300px;
+            background: rgba(37, 99, 235, 0.25);
+            top: -90px;
+            left: -80px;
+        }
+
+        .circle2 {
+            width: 250px;
+            height: 250px;
+            background: rgba(0, 220, 255, 0.16);
+            bottom: -70px;
+            right: -60px;
+            animation-delay: 2s;
+        }
+
+        .circle3 {
+            width: 120px;
+            height: 120px;
+            background: rgba(124, 58, 237, 0.2);
+            top: 50%;
+            right: 15%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-35px);
+            }
+        }
+
+        /* Main card */
+        .container {
+            width: 1000px;
+            max-width: 100%;
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 25px;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 2;
+            animation: appear 0.9s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Left panel */
+        .left-panel {
+            padding: 55px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(145deg, rgba(37, 99, 235, 0.28), rgba(7, 21, 46, 0.3));
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 55px;
+        }
+
+        .brand span {
+            color: #38bdf8;
+        }
+
+        .left-panel h1 {
+            font-size: 37px;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .left-panel h1 span {
+            color: #38bdf8;
+        }
+
+        .left-panel p {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .car {
+            font-size: 75px;
+            margin-top: 45px;
+            animation: drive 3s ease-in-out infinite;
+        }
+
+        @keyframes drive {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(25px);
+            }
+        }
+
+        .benefits {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .benefit {
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        .benefit span {
+            color: #38bdf8;
+            margin-right: 10px;
+        }
+
+        /* Right panel */
+        .right-panel {
+            background: rgba(255, 255, 255, 0.97);
+            color: #172554;
+            padding: 42px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-panel h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 23px;
+        }
+
+        .message {
+            color: #b91c1c;
+            background: #fee2e2;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 12px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 7px;
+            color: #334155;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dbe3ef;
+            border-radius: 10px;
+            outline: none;
+            background: #f8fafc;
+            font-family: inherit;
+            font-size: 12px;
+            transition: 0.3s;
+            color: #334155;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: #2563eb;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .role-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 7px;
+        }
+
+        .role-option {
+            position: relative;
+        }
+
+        .role-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .role-option label {
+            display: block;
+            padding: 13px 8px;
+            border: 1px solid #dbe3ef;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 12px;
+            background: #f8fafc;
+            transition: 0.3s;
+        }
+
+        .role-option input:checked + label {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 2px solid #2563eb;
+            font-weight: 700;
+        }
+
+        .role-option label:hover {
+            border-color: #60a5fa;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(110deg, #2563eb, #0ea5e9);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .register-btn:active {
+            transform: scale(0.98);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 19px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .login-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 10px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 750px) {
+            .container {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+            }
+
+            .left-panel {
+                padding: 30px;
+            }
+
+            .brand {
+                margin-bottom: 25px;
+            }
+
+            .left-panel h1 {
+                font-size: 28px;
+            }
+
+            .car {
+                font-size: 45px;
+                margin-top: 15px;
+            }
+
+            .right-panel {
+                padding: 35px 28px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+
+    <div class="container">
+
+        <!-- LEFT SIDE -->
+        <div class="left-panel">
+
+            <div class="brand">RideShare<span>X</span></div>
+
+            <h1>
+                Start Your<br>
+                Journey With<br>
+                <span>RideShareX.</span>
+            </h1>
+
+            <p>
+                Join our smart ride-sharing community.
+                Connect with travellers, share journeys
+                and make every trip more affordable.
+            </p>
+
+            <div class="car">🚘</div>
+
+            <div class="benefits">
+                <div class="benefit">
+                    <span>✦</span> Easy and quick registration
+                </div>
+                <div class="benefit">
+                    <span>✦</span> Smart ride matching
+                </div>
+                <div class="benefit">
+                    <span>✦</span> Affordable journeys
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="right-panel">
+
+            <h2>Create Account</h2>
+
+            <p class="subtitle">
+                Fill in your details and join RideShareX today.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text"
+                           name="name"
+                           placeholder="Enter your full name"
+                           autocomplete="name"
+                           required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           autocomplete="email"
+                           required>
+                </div>
+
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="tel"
+                           name="phone"
+                           placeholder="Enter your phone number"
+                           autocomplete="tel">
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password"
+                           name="password"
+                           placeholder="Minimum 8 characters"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+                </div>
+
+                <div class="input-group">
+                    <label>Choose Your Role</label>
+
+                    <div class="role-options">
+
+                        <div class="role-option">
+                            <input type="radio"
+                                   id="passenger"
+                                   name="role"
+                                   value="PASSENGER"
+                                   checked
+                                   required>
+                            <label for="passenger">🚶 Passenger</label>
+                        </div>
+
+                        <div class="role-option">
+                            <input type="radio"
+                                   id="driver"
+                                   name="role"
+                                   value="DRIVER"
+                                   required>
+                            <label for="driver">🚗 Driver</label>
+                        </div>
+
+                    </div>
+                </div>
+
+                <button type="submit" class="register-btn">
+                    Create My Account →
+                </button>
+
+            </form>
+
+            <div class="login-link">
+                Already have an account?
+                <a href="/login">Login</a>
+            </div>
+
+            <div class="footer">
+                🔒 Your journey starts here | RideShareX © 2026
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Rides | RideShareX</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Inter, sans-serif;
+            background: #f3f5fc;
+            color: #172033;
+        }
+
+        header {
+            background: #101a35;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 span {
+            color: #8298ff;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #7d879c;
+        }
+
+        .route-box {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px #17264b0a;
+        }
+
+        .route-box div {
+            flex: 1;
+            min-width: 130px;
+        }
+
+        .route-box small {
+            display: block;
+            color: #8a94a9;
+            margin-bottom: 8px;
+        }
+
+        .ride-card {
+            background: white;
+            padding: 27px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px #17264b0a;
+        }
+
+        .ride-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .ride-top h2 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .fare {
+            color: #3157d5;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .journey {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 20px 0;
+            border-top: 1px solid #edf0f5;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .journey small {
+            color: #929bad;
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        .details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin-top: 20px;
+            color: #68758d;
+            font-size: 13px;
+        }
+
+        .details i {
+            color: #4c66d8;
+            margin-right: 6px;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 55px 20px;
+            border-radius: 16px;
+        }
+
+        .empty i {
+            font-size: 45px;
+            color: #8799d9;
+            margin-bottom: 20px;
+        }
+
+        .empty p {
+            color: #8993a6;
+            margin-top: 10px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            background: #3458d4;
+            color: white;
+            padding: 13px 23px;
+            border-radius: 9px;
+            text-decoration: none;
+        }
+
+        @media(max-width: 600px) {
+            .journey {
+                grid-template-columns: 1fr;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>RideShare<span>X.</span></h2>
+    <a href="{{ url_for('dashboard') }}">
+        <i class="fa-solid fa-arrow-left"></i> Dashboard
+    </a>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <h1>Available Rides</h1>
+        <p>Find a shared journey that matches your plans.</p>
+    </div>
+
+    <section class="route-box">
+        <div>
+            <small>FROM</small>
+            <strong>{{ pickup }}</strong>
+        </div>
+
+        <div>
+            <small>TO</small>
+            <strong>{{ destination }}</strong>
+        </div>
+
+        <div>
+            <small>TRAVEL DATE</small>
+            <strong>{{ ride_date }}</strong>
+        </div>
+
+        <div>
+            <small>PASSENGERS</small>
+            <strong>{{ seats }}</strong>
+        </div>
+    </section>
+
+    {% if rides %}
+
+        <p style="margin-bottom:20px;color:#68758d;">
+            {{ rides|length }} matching ride(s) found
+        </p>
+
+        {% for ride in rides %}
+
+        <article class="ride-card">
+
+            <div class="ride-top">
+                <div>
+                    <h2>{{ ride.driver_name }}</h2>
+                    <p style="color:#8993a6;font-size:13px;">
+                        Ride #{{ ride.ride_id }}
+                    </p>
+                </div>
+
+                <div class="fare">
+                    ₹{{ "%.2f"|format(ride.base_fare) }}
+                </div>
+            </div>
+
+            <div class="journey">
+                <div>
+                    <small>PICKUP</small>
+                    <strong>{{ ride.pickup }}</strong>
+                </div>
+
+                <div>
+                    <small>DESTINATION</small>
+                    <strong>{{ ride.destination }}</strong>
+                </div>
+            </div>
+
+            <div class="details">
+                <span>
+                    <i class="fa-regular fa-clock"></i>
+                    {{ ride.departure_time }}
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-car"></i>
+                    {{ ride.vehicle_model }}
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-users"></i>
+                    {{ ride.available_seats }} seats available
+                </span>
+            </div>
+            <form action="{{ url_for('book_ride', ride_id=ride.ride_id) }}"
+      method="POST"
+      style="margin-top:25px;">
+
+    <div style="margin-bottom:15px;">
+        <label style="display:block;margin-bottom:8px;font-weight:600;">
+            Select Seats
+        </label>
+
+        <select name="seats"
+                style="padding:12px;width:100%;max-width:200px;
+                       border:1px solid #dce1ed;border-radius:8px;">
+
+            {% for seat in range(1, ([ride.available_seats, 3]|min)|int + 1) %}
+                <option value="{{ seat }}">
+                    {{ seat }} Passenger{% if seat > 1 %}s{% endif %}
+                </option>
+            {% endfor %}
+
+        </select>
+    </div>
+
+    <button type="submit"
+            style="background:#3458d4;color:white;border:none;
+                   padding:14px 25px;border-radius:9px;
+                   font-weight:700;cursor:pointer;">
+
+        <i class="fa-solid fa-ticket"></i>
+        Book This Ride
+    </button>
+
+</form>
+
+        </article>
+
+        {% endfor %}
+
+    {% else %}
+
+        <section class="empty">
+            <i class="fa-solid fa-car-side"></i>
+            <h2>No matching rides found</h2>
+            <p>Try another pickup location, destination or travel date.</p>
+        </section>
+
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="back">
+        <i class="fa-solid fa-arrow-left"></i> Search Again
+    </a>
+
+</main>
+
+</body>
+</html>

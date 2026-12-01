@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Page not found - RideShareX{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-panel">
+        <span class="eyebrow">404</span>
+        <h1>This route does not exist.</h1>
+        <a class="button button-primary" href="{{ url_for('index') }}">Back to home</a>
+    </div>
+</section>
+{% endblock %}
